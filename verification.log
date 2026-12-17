@@ -1,17 +1,18 @@
 SHA-256 (relative to the archive root):
-74850c89dbf573fae7e780f00c1ab2664b4518a559e9ea2fdedc53c43bb91b26  Audit.lean
+8247a3a35febf270f92d5fc81e6ab09f8497e4b00a7ece7e33ed90cbe2a009ea  Audit.lean
 e4e7936270067ef714b71e7243a0abad0bfefce6bbe4b412d2bff5bc34016521  SevenDirections_CommonCubic.lean
 137ba9b0f7dfe5f85f853f0278c673119401ae5ff597816ba0ac17fbbac2c51f  SevenDirections_ConicReflection.lean
-c4887d4ee32212ce8c335aeae7b7115d5691adee86fafa40235f33ebc1bde01d  SevenDirections_GeometricSeparator.lean
+1f565152b47df7bbe696cbd678e8a90b13afbcd5c1cfa32179a57c619d3f44d2  SevenDirections_GeometricSeparator.lean
 c25276cc310b855616fa5e54e9a214dee0ed5699ed4fc0d9f46c43ef67973234  SevenDirections_Mod11CoefficientLift.lean
 5cf23c9a077abc20d0f177b76098162c642d9e4ba1bf64bb3c6ecf8f02dc1b9b  SevenDirections_Mod11Normalization.lean
 0d388da99cf7d38fe0eb7760b0ec81dbd62c230acbe8ba59c0043881d41760f5  SevenDirections_Mod11Rank.lean
+b38026ab464277b5280c401979f01b3484458f1a235221e66b4fc1ab4f997fb4  SevenDirections_Proposition3.lean
 7f38414870ae0069d762d43490d18a42e896372edcb477de940d0c836789929f  SevenDirections_RankTransport.lean
 b93fb947966d4aa5db80fcc251f4fa94dd2a117f1946a21d312a106fd85856bd  SevenDirections_SharpThreshold.lean
 0ab23b056d23b317c948419ba531f186623b215e8a26d5e07d0e7c794dab96bf  SevenDirections_Uniqueness.lean
 e7d5d0aae2469bd825d05e59ae5236e0a50426ea1f500f12c09bc41f54dadb3f  SevenDirections_UniversalRank.lean
 cea18364becf422c74a726e59564bae9bb714e5801a578fa5aa3689321427d2d  SparseViewSeven.lean
-3d9332f557aff4120008f3a49ea3d68882a18cd6cf4c827b4b47179ca2f5e6fb  verify.sh
+8307308581a95664a4d0a8a764d138feb304d4fe64587915257fab5da01675d9  verify.sh
 Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
 Mathlib commit: c44e0c8ee63ca166450922a373c7409c5d26b00b
 
@@ -58,6 +59,8 @@ SevenDirections_GeometricSeparator
  Quot.sound]
 'SevenDirections.GeometricSeparator.not_line_and_quadratic' depends on axioms: [propext, Classical.choice, Quot.sound]
 'SevenDirections.GeometricSeparator.empty_of_two_lines' depends on axioms: [propext, Classical.choice, Quot.sound]
+/home/runner/work/seven-directions/seven-directions/SevenDirections_GeometricSeparator.lean:1239:4: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
 'SevenDirections.CubicIntersection.at_most_nine_common_zeros' depends on axioms: [propext, Classical.choice, Quot.sound]
 'SevenDirections.CubicIntersection.no_disjoint_prime_cubic_collision' depends on axioms: [propext,
  Classical.choice,
@@ -99,6 +102,8 @@ SevenDirections_SharpThreshold
  Classical.choice,
  Quot.sound]
 
+SevenDirections_Proposition3
+
 Audit
 'SevenDirections.Mod11.normalizedCases_count' does not depend on any axioms
 'SevenDirections.Mod11.normalizedCases_check' does not depend on any axioms
@@ -109,5 +114,6 @@ Audit
 'SevenDirections.SharpThreshold.minimum_competing_size_in_plane' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+'SevenDirections.proposition_three' depends on axioms: [propext, Classical.choice, Quot.sound]
 Source hashes unchanged after build.
-Axiom audit passed for all seven declarations.
+Axiom audit passed for all eight declarations.
