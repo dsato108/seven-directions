@@ -1,3 +1,4 @@
+import SevenDirections_Proposition3
 import SevenDirections_Mod11Rank
 import SevenDirections_SharpThreshold
 
@@ -8,3 +9,5 @@ import SevenDirections_SharpThreshold
 #print axioms SevenDirections.SharpThreshold.ten_point_collision
 #print axioms SevenDirections.SharpThreshold.minimum_competing_size
 #print axioms SevenDirections.SharpThreshold.minimum_competing_size_in_plane
+
+#print axioms SevenDirections.proposition_three

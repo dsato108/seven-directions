@@ -36,6 +36,7 @@ for module in \
   SevenDirections_Uniqueness \
   SparseViewSeven \
   SevenDirections_SharpThreshold \
+  SevenDirections_Proposition3 \
   Audit
 do
   printf '\n%s\n' "$module"
@@ -71,10 +72,10 @@ awk '
   }
   auditing && /does not depend on any axioms/ { checked++ }
   END {
-    if (failed || checked != 7) {
-      print "Expected seven axiom reports, found " checked > "/dev/stderr"
+    if (failed || checked != 8) {
+      print "Expected eight axiom reports, found " checked > "/dev/stderr"
       exit 1
     }
-    print "Axiom audit passed for all seven declarations."
+    print "Axiom audit passed for all eight declarations."
   }
 ' "$output_dir/build.log"

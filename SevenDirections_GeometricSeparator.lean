@@ -333,7 +333,7 @@ private theorem count_outside_line (x y : Fin 7 → ℤ)
     (fun i j h => hinj (congrArg Subtype.val h))
   simpa [outside] using hgood.trans (by simpa using hcard : good.card ≤ outside.card)
 
-private theorem sum_value_equal (A B : Finset Point) (P : Form) (hd : P.totalDegree ≤ 7)
+theorem sum_value_equal (A B : Finset Point) (P : Form) (hd : P.totalDegree ≤ 7)
     (hm : ∀ a b, a+b ≤ 7 →
       SevenDirections.MomentRank.signedMoment (A ∪ B) (massDifference A B) a b = 0) :
     (∑ p ∈ A, value P p) = ∑ p ∈ B, value P p := by
@@ -1106,7 +1106,7 @@ theorem exists_common_cubic_form (A B : Finset Point) (hA : A.card ≤ 9)
   rw [he]
   exact hv p hp
 
-private def coef (P : Form) (a b : ℕ) : ℚ := coeff (fromExp (a,b)) P
+def coef (P : Form) (a b : ℕ) : ℚ := coeff (fromExp (a,b)) P
 
 private theorem value_over_allTerms (P : Form) (d : ℕ) (hP : P.totalDegree ≤ d) (p : Point) :
     value P p = ∑ j ∈ allTerms d, coef P j.1 j.2 * p.1^j.1*p.2^j.2 := by
@@ -1203,6 +1203,40 @@ theorem quadratic_value_coordinates (Q : Form) (hQ : Q.totalDegree = 2) :
       Finset.sum_singleton]
     dsimp only [Prod.fst, Prod.snd]
     ring
+
+/-- Split a degree-three form into its four leading coefficients and the
+six coefficients of total degree at most two, as required by MomentRank. -/
+theorem cubic_coordinates (P : Form) (hp : P.totalDegree = 3) :
+    ∃ a : Fin 4 → ℚ, a ≠ 0 ∧ ∀ p : Point, value P p =
+      SevenDirections.MomentRank.cubicTop a p +
+      SevenDirections.MomentRank.cubicLower (allTerms 2) (fun e => coef P e.1 e.2) p := by
+  let a : Fin 4 → ℚ := fun i => coef P (3-i.val) i.val
+  refine ⟨a, ?_, ?_⟩
+  · intro hz
+    obtain ⟨d,hd,he⟩ := Finset.exists_mem_eq_sup P.support
+      (MvPolynomial.support_nonempty.mpr (show P ≠ 0 by
+        intro h
+        simp [h] at hp)) (fun w => w.sum fun _ j => j)
+    have hdeg : d 0 + d 1 = 3 := (finsupp_sum_two d).symm.trans (he.symm.trans hp)
+    let i : Fin 4 := ⟨d 1, by omega⟩
+    have hc : coef P (3-d 1) (d 1) = 0 := congrFun hz i
+    rw [show 3 - d 1 = d 0 by omega] at hc
+    have hd' : fromExp (d 0,d 1) = d :=
+      SevenDirections.GeometricSeparator.toFinsupp_toExponent d
+    unfold coef at hc
+    rw [hd'] at hc
+    exact (mem_support_iff.mp hd) hc
+  · intro p
+    have ht : allTerms 3 =
+        insert (3,0) (insert (2,1) (insert (1,2) (insert (0,3) (allTerms 2)))) := by decide
+    rw [value_over_allTerms P 3 hp.le, ht]
+    rw [Finset.sum_insert (by decide : (3,0) ∉ insert (2,1) (insert (1,2) (insert (0,3) (allTerms 2)))),
+        Finset.sum_insert (by decide : (2,1) ∉ insert (1,2) (insert (0,3) (allTerms 2))),
+        Finset.sum_insert (by decide : (1,2) ∉ insert (0,3) (allTerms 2)),
+        Finset.sum_insert (by decide : (0,3) ∉ allTerms 2)]
+    unfold SevenDirections.MomentRank.cubicTop SevenDirections.MomentRank.cubicLower
+    simp only [Fin.sum_univ_succ, Fin.sum_univ_zero, add_zero, add_assoc]
+    <;> rfl
 
 #print axioms at_most_nine_common_zeros
 #print axioms no_disjoint_prime_cubic_collision
