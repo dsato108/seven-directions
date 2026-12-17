@@ -1,0 +1,28 @@
+name: Lean verification
+on:
+  push:
+    branches: [proposition-3]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: leanprover-community/mathlib4
+          ref: c44e0c8ee63ca166450922a373c7409c5d26b00b
+          path: mathlib
+          persist-credentials: false
+      - name: Install Lean and fetch Mathlib cache
+        working-directory: mathlib
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y elan
+          elan toolchain install leanprover/lean4:v4.19.0
+          lake exe cache get
+      - run: bash verify.sh "$PWD/mathlib"
