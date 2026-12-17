@@ -1,0 +1,10 @@
+import SevenDirections_Mod11Rank
+import SevenDirections_SharpThreshold
+
+#print axioms SevenDirections.Mod11.normalizedCases_count
+#print axioms SevenDirections.Mod11.normalizedCases_check
+#print axioms SevenDirections.Uniqueness.at_most_nine_unique_of_counts
+#print axioms SevenDirections.SharpThreshold.integer_unique
+#print axioms SevenDirections.SharpThreshold.ten_point_collision
+#print axioms SevenDirections.SharpThreshold.minimum_competing_size
+#print axioms SevenDirections.SharpThreshold.minimum_competing_size_in_plane

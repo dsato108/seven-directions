@@ -1,0 +1,113 @@
+SHA-256 (relative to the archive root):
+74850c89dbf573fae7e780f00c1ab2664b4518a559e9ea2fdedc53c43bb91b26  Audit.lean
+e4e7936270067ef714b71e7243a0abad0bfefce6bbe4b412d2bff5bc34016521  SevenDirections_CommonCubic.lean
+137ba9b0f7dfe5f85f853f0278c673119401ae5ff597816ba0ac17fbbac2c51f  SevenDirections_ConicReflection.lean
+c4887d4ee32212ce8c335aeae7b7115d5691adee86fafa40235f33ebc1bde01d  SevenDirections_GeometricSeparator.lean
+c25276cc310b855616fa5e54e9a214dee0ed5699ed4fc0d9f46c43ef67973234  SevenDirections_Mod11CoefficientLift.lean
+5cf23c9a077abc20d0f177b76098162c642d9e4ba1bf64bb3c6ecf8f02dc1b9b  SevenDirections_Mod11Normalization.lean
+0d388da99cf7d38fe0eb7760b0ec81dbd62c230acbe8ba59c0043881d41760f5  SevenDirections_Mod11Rank.lean
+7f38414870ae0069d762d43490d18a42e896372edcb477de940d0c836789929f  SevenDirections_RankTransport.lean
+b93fb947966d4aa5db80fcc251f4fa94dd2a117f1946a21d312a106fd85856bd  SevenDirections_SharpThreshold.lean
+0ab23b056d23b317c948419ba531f186623b215e8a26d5e07d0e7c794dab96bf  SevenDirections_Uniqueness.lean
+e7d5d0aae2469bd825d05e59ae5236e0a50426ea1f500f12c09bc41f54dadb3f  SevenDirections_UniversalRank.lean
+cea18364becf422c74a726e59564bae9bb714e5801a578fa5aa3689321427d2d  SparseViewSeven.lean
+3d9332f557aff4120008f3a49ea3d68882a18cd6cf4c827b4b47179ca2f5e6fb  verify.sh
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+Mathlib commit: c44e0c8ee63ca166450922a373c7409c5d26b00b
+
+SevenDirections_Mod11Rank
+'SevenDirections.Mod11.normalized_rank_minor' depends on axioms: [propext, Quot.sound]
+'SevenDirections.Mod11.normalizedCases_count' does not depend on any axioms
+
+SevenDirections_RankTransport
+'SevenDirections.RankTransport.fullRank_zoom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SevenDirections.RankTransport.fullRank_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SevenDirections.RankTransport.fullRank_stretch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SevenDirections.RankTransport.fullRank_flip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SevenDirections.RankTransport.fullRank_of_mod11_minor' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+SevenDirections_Mod11Normalization
+'SevenDirections.Mod11.balanced_representatives' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SevenDirections.Mod11.balance_integer_coordinates' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+SevenDirections_Mod11CoefficientLift
+'SevenDirections.Mod11CoefficientLift.normalized_integer_rank' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+SevenDirections_UniversalRank
+'SevenDirections.UniversalRank.rank_four_of_seven_rational_directions' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SevenDirections.MomentRank.moments_through_seven_of_lines_and_cubic' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SevenDirections.MomentRank.no_degree_seven_separator' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+SevenDirections_CommonCubic
+'SevenDirections.CommonCubic.common_cubic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SevenDirections.CommonCubic.moments_through_seven_of_small_images' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SevenDirections.CommonCubic.no_separator_for_small_images' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SevenDirections.CommonCubic.equal_of_cubic_interpolation' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+SevenDirections_GeometricSeparator
+'SevenDirections.GeometricSeparator.seven_points_off_quadratic' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SevenDirections.GeometricSeparator.not_line_and_quadratic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SevenDirections.GeometricSeparator.empty_of_two_lines' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SevenDirections.CubicIntersection.at_most_nine_common_zeros' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SevenDirections.CubicIntersection.no_disjoint_prime_cubic_collision' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SevenDirections.CubicIntersection.prime_or_linear_times_quadratic' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SevenDirections.CubicIntersection.exists_common_cubic_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+SevenDirections_ConicReflection
+'SevenDirections.ConicReflection.conic_projection_involutions' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SevenDirections.ConicReflection.conic_finite_symmetry_monoid' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Try this: ring_nf
+Try this: ring_nf
+'SevenDirections.RationalSymmetryBound.stabilizing_card_le_six' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SevenDirections.ConicReflection.no_disjoint_conic_collision' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+SevenDirections_Uniqueness
+'SevenDirections.Uniqueness.at_most_nine_unique_of_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+SparseViewSeven
+'SparseViewSeven.published_pair' depends on axioms: [propext, Quot.sound]
+'SparseViewSeven.kernel_on_grid' depends on axioms: [propext, Quot.sound]
+'SparseViewSeven.nonzero_kernel_support' depends on axioms: [propext, Quot.sound]
+'SparseViewSeven.at_most_nine_unique' depends on axioms: [propext, Quot.sound]
+'SparseViewSeven.ten_point_collision_in_grid' depends on axioms: [propext, Quot.sound]
+
+SevenDirections_SharpThreshold
+'SevenDirections.SharpThreshold.integer_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SevenDirections.SharpThreshold.ten_point_collision' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SevenDirections.SharpThreshold.minimum_competing_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SevenDirections.SharpThreshold.minimum_competing_size_in_plane' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+Audit
+'SevenDirections.Mod11.normalizedCases_count' does not depend on any axioms
+'SevenDirections.Mod11.normalizedCases_check' does not depend on any axioms
+'SevenDirections.Uniqueness.at_most_nine_unique_of_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SevenDirections.SharpThreshold.integer_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SevenDirections.SharpThreshold.ten_point_collision' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SevenDirections.SharpThreshold.minimum_competing_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SevenDirections.SharpThreshold.minimum_competing_size_in_plane' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Source hashes unchanged after build.
+Axiom audit passed for all seven declarations.
